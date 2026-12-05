@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>알고리즘 연습실</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#exercise">문제로 건너뛰기</a>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./mark.svg" width="40" height="40" alt="">
+      <div><h1>알고리즘 연습실</h1><p>자료구조 1~2장 라이브 코딩 대비</p></div>
+    </div>
+    <div class="topbar-actions">
+      <button class="button outline" id="toggle-list" type="button" aria-controls="question-sidebar" aria-expanded="true">목록 접기</button>
+      <button class="button outline" id="shuffle" type="button" disabled>랜덤 문제</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside id="question-sidebar" class="sidebar" aria-label="문제 목록">
+      <div class="sidebar-heading"><h2>문제 목록</h2><span id="bank-count"></span></div>
+      <nav id="question-list" aria-label="교재 쪽수 순서"><p class="placeholder">문제를 불러오는 중입니다.</p></nav>
+    </aside>
+    <main id="exercise" tabindex="-1">
+      <div id="app-error" class="app-error" role="alert" hidden></div>
+      <div id="exercise-content" hidden>
+        <div class="exercise-head">
+          <div class="exercise-heading">
+            <div class="source-row"><span id="pages"></span><a id="textbook" target="_blank" rel="noopener">교재 보기 (비공개)</a></div>
+            <h2 id="exercise-title"></h2>
+          </div>
+          <div class="modes" role="group" aria-label="문제 유형">
+            <button type="button" data-mode="book" aria-pressed="true">교재형</button>
+            <button type="button" data-mode="exam" aria-pressed="false">시험 변형</button>
+          </div>
+        </div>
+        <div class="sheets">
+          <section class="problem" aria-labelledby="problem-label">
+            <div class="sheet-title"><h3 id="problem-label">문제</h3><span id="problem-variant"></span></div>
+            <p id="instruction"></p>
+            <div class="example">
+              <h4>예시 입력</h4><pre id="sample-input" class="sample" tabindex="0"></pre>
+              <h4>예상 출력</h4><pre id="sample-output" class="sample sample-output" tabindex="0"></pre>
+            </div>
+            <details id="hint-box"><summary>힌트 보기</summary><p id="hint"></p></details>
+            <details id="solution-box"><summary>연습 풀이 보기</summary><pre id="solution" tabindex="0"></pre></details>
+          </section>
+          <section class="coding" aria-label="코드 작성과 실행">
+            <details class="editor-settings" id="editor-settings">
+              <summary>편집 옵션</summary>
+              <div class="editor-setting-fields">
+                <label><input type="checkbox" data-option="completion" checked> 자동완성</label>
+                <label><input type="checkbox" data-option="indent" checked> 자동 들여쓰기</label>
+                <label><input type="checkbox" data-option="pairs" checked> 괄호·따옴표 자동 닫기</label>
+              </div>
+              <p><kbd>Ctrl</kbd> + <kbd>Space</kbd>로 추천을 열고, <kbd>↑</kbd> <kbd>↓</kbd>로 이동해 <kbd>Enter</kbd> 또는 <kbd>Tab</kbd>으로 선택합니다. <kbd>Esc</kbd>는 추천을 닫습니다.</p>
+            </details>
+            <div class="editor">
+              <div class="editor-head"><label for="code" id="filename">Java</label><span id="blank-count"></span></div>
+              <div class="editor-body">
+                <pre class="gutter" id="gutter" aria-hidden="true"></pre>
+                <textarea id="code" aria-label="Java 코드" aria-autocomplete="list" aria-controls="java-suggestions" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off"></textarea>
+                <ul id="java-suggestions" class="java-suggestions" role="listbox" aria-label="Java 자동완성 추천" hidden></ul>
+                <div id="editor-measure" class="editor-measure" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="actions">
+              <div>
+                <button type="button" id="run" class="button primary">실행 <span aria-hidden="true">▶</span></button>
+                <button type="button" id="grade" class="button secondary">채점</button>
+              </div>
+              <div>
+                <button type="button" id="reset" class="button plain">다시 풀기</button>
+                <button type="button" id="next-blank" class="button plain">다른 빈칸</button>
+              </div>
+            </div>
+            <label class="stdin-label" for="stdin">실행 입력 <span>예시 값을 바꿔 실행해 볼 수 있습니다.</span></label>
+            <textarea id="stdin" rows="2" aria-label="실행 입력" spellcheck="false"></textarea>
+            <section class="console" aria-labelledby="console-label">
+              <div class="sheet-title"><h3 id="console-label">실행 결과</h3><span id="run-state" role="status" aria-live="polite"></span></div>
+              <div id="result-content"><p class="placeholder">코드를 작성한 뒤 실행 버튼을 누르세요.</p></div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="runtime-credit"><a href="https://cheerpj.com/" target="_blank" rel="noopener">Built with CheerpJ</a></footer>
+</body>
+</html>
